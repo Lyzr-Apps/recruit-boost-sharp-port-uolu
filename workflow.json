@@ -1,0 +1,152 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "candidate_sourcing_agent", "type": "Agent", "label": "Candidate Sourcing Agent", "nodeCategory": "agent"},
+      {"id": "candidate_matching_agent", "type": "Agent", "label": "Candidate Matching Agent", "nodeCategory": "agent"},
+      {"id": "candidate_evaluation_agent", "type": "Agent", "label": "Candidate Evaluation Agent", "nodeCategory": "agent"},
+      {"id": "interview_scheduler_agent", "type": "Agent", "label": "Interview Scheduler Agent", "nodeCategory": "agent"},
+      {"id": "interview_analysis_agent", "type": "Agent", "label": "Interview Analysis Agent", "nodeCategory": "agent"},
+      {"id": "compensation_negotiation_agent", "type": "Agent", "label": "Compensation Negotiation Agent", "nodeCategory": "agent"},
+      {"id": "offer_letter_generator_agent", "type": "Agent", "label": "Offer Letter Generator Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "candidate_sourcing_agent"},
+      {"source": "candidate_sourcing_agent", "target": "candidate_matching_agent"},
+      {"source": "candidate_matching_agent", "target": "candidate_evaluation_agent"},
+      {"source": "candidate_evaluation_agent", "target": "interview_scheduler_agent"},
+      {"source": "interview_scheduler_agent", "target": "interview_analysis_agent"},
+      {"source": "interview_analysis_agent", "target": "compensation_negotiation_agent"},
+      {"source": "compensation_negotiation_agent", "target": "offer_letter_generator_agent"},
+      {"source": "offer_letter_generator_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "candidate_sourcing_agent",
+      "agent_id": "69a0cdb56167682be760d7b9",
+      "name": "Candidate Sourcing Agent",
+      "description": "Searches public job platforms (LinkedIn, Indeed, Glassdoor) to identify and shortlist candidates matching a given job description. Returns structured candidate profiles with key qualifications.",
+      "agent_type": "json",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "trigger": "Source Candidates"
+    },
+    {
+      "node_id": "candidate_matching_agent",
+      "agent_id": "69a0cdda8b338c70acb55a46",
+      "name": "Candidate Matching Agent",
+      "description": "Ranks and scores a list of sourced candidates against job requirements using semantic matching. Produces a scored leaderboard with match rationale for each candidate.",
+      "agent_type": "json",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "trigger": "Match & Rank"
+    },
+    {
+      "node_id": "candidate_evaluation_agent",
+      "agent_id": "69a0cdb56167682be760d7bb",
+      "name": "Candidate Evaluation Agent",
+      "description": "Conducts interactive agentic screening assessments via chat -- asks role-relevant questions, evaluates responses in real-time, and generates a structured suitability report with scores.",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-5.2",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "trigger": "Start Screening"
+    },
+    {
+      "node_id": "interview_scheduler_agent",
+      "agent_id": "69a0cddb9a5809ed24e84934",
+      "name": "Interview Scheduler Agent",
+      "description": "Checks interviewer and candidate availability via Google Calendar, proposes optimal time slots, creates calendar events with Meet links, and sends confirmation/reminder emails via Gmail.",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_LIST_CALENDARS"],
+          "persist_auth": true
+        },
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "trigger": "Schedule Interview"
+    },
+    {
+      "node_id": "interview_analysis_agent",
+      "agent_id": "69a0cdda8b338c70acb55a48",
+      "name": "Interview Analysis Agent",
+      "description": "Analyzes interview transcripts/notes and produces structured evaluation reports with scoring across competencies, red flags, strengths, and an overall hire/no-hire recommendation.",
+      "agent_type": "json",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "trigger": "Analyze Interview"
+    },
+    {
+      "node_id": "compensation_negotiation_agent",
+      "agent_id": "69a0cdb63f9dfbc50f777814",
+      "name": "Compensation Negotiation Agent",
+      "description": "Recommends salary ranges based on role, candidate experience, market benchmarks (via web search), and internal budget constraints. Provides negotiation talking points and counter-offer strategies.",
+      "agent_type": "json",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "trigger": "Get Recommendation"
+    },
+    {
+      "node_id": "offer_letter_generator_agent",
+      "agent_id": "69a0cdb79a5809ed24e84932",
+      "name": "Offer Letter Generator Agent",
+      "description": "Generates professional, customizable offer letters based on confirmed compensation, role details, start date, and company policies. Outputs as downloadable PDF.",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-5.2",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": true,
+      "image_output_config": null,
+      "voice_config": null,
+      "tool_configs": [],
+      "trigger": "Generate Offer"
+    }
+  ]
+}

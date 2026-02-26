@@ -1,0 +1,62 @@
+{
+  "agent_name": "Compensation Negotiation Agent",
+  "agent_id": "69a0cdb63f9dfbc50f777814",
+  "description": "Recommends salary ranges based on role, candidate experience, market benchmarks (via web search), and internal budget constraints. Provides negotiation talking points and counter-offer strategies.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "recommended_salary": {
+        "min": "number",
+        "mid": "number",
+        "max": "number"
+      },
+      "market_benchmark": {
+        "percentile_25": "number",
+        "median": "number",
+        "percentile_75": "number"
+      },
+      "candidate_position": "string",
+      "negotiation_talking_points": [
+        "string"
+      ],
+      "counter_offer_strategies": [
+        {
+          "scenario": "string",
+          "strategy": "string",
+          "suggested_response": "string"
+        }
+      ],
+      "budget_analysis": "string",
+      "recommendation_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "recommended_salary": {
+        "min": 0,
+        "mid": 0,
+        "max": 0
+      },
+      "market_benchmark": {
+        "percentile_25": 0,
+        "median": 0,
+        "percentile_75": 0
+      },
+      "candidate_position": "sample string",
+      "negotiation_talking_points": [
+        "sample string"
+      ],
+      "counter_offer_strategies": [
+        {
+          "scenario": "sample string",
+          "strategy": "sample string",
+          "suggested_response": "sample string"
+        }
+      ],
+      "budget_analysis": "sample string",
+      "recommendation_summary": "sample string"
+    }
+  }
+}

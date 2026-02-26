@@ -1,0 +1,54 @@
+{
+  "agent_name": "Candidate Matching Agent",
+  "agent_id": "69a0cdda8b338c70acb55a46",
+  "description": "Ranks and scores a list of sourced candidates against job requirements using semantic matching. Produces a scored leaderboard with match rationale for each candidate.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "ranked_candidates": [
+        {
+          "rank": "number",
+          "name": "string",
+          "match_score": "number",
+          "matching_skills": [
+            "string"
+          ],
+          "gaps": [
+            "string"
+          ],
+          "rationale": "string",
+          "experience_summary": "string"
+        }
+      ],
+      "job_requirements_analyzed": [
+        "string"
+      ],
+      "total_evaluated": "number"
+    }
+  },
+  "example_response": {
+    "result": {
+      "ranked_candidates": [
+        {
+          "rank": 0,
+          "name": "sample string",
+          "match_score": 0,
+          "matching_skills": [
+            "sample string"
+          ],
+          "gaps": [
+            "sample string"
+          ],
+          "rationale": "sample string",
+          "experience_summary": "sample string"
+        }
+      ],
+      "job_requirements_analyzed": [
+        "sample string"
+      ],
+      "total_evaluated": 0
+    }
+  }
+}

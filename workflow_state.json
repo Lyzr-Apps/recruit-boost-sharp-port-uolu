@@ -1,0 +1,86 @@
+{
+  "agent_ids": {
+    "candidate_sourcing_agent": "69a0cdb56167682be760d7b9",
+    "candidate_matching_agent": "69a0cdda8b338c70acb55a46",
+    "candidate_evaluation_agent": "69a0cdb56167682be760d7bb",
+    "interview_scheduler_agent": "69a0cddb9a5809ed24e84934",
+    "interview_analysis_agent": "69a0cdda8b338c70acb55a48",
+    "compensation_negotiation_agent": "69a0cdb63f9dfbc50f777814",
+    "offer_letter_generator_agent": "69a0cdb79a5809ed24e84932"
+  },
+  "rag_ids": {},
+  "schedule_ids": {},
+  "agents_summary": [
+    {
+      "name": "Candidate Sourcing Agent",
+      "agent_id": "69a0cdb56167682be760d7b9",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "type": "text",
+      "trigger": "Source Candidates",
+      "has_tools": false,
+      "file_output": false
+    },
+    {
+      "name": "Candidate Matching Agent",
+      "agent_id": "69a0cdda8b338c70acb55a46",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "type": "text",
+      "trigger": "Match & Rank",
+      "has_tools": false,
+      "file_output": false
+    },
+    {
+      "name": "Candidate Evaluation Agent",
+      "agent_id": "69a0cdb56167682be760d7bb",
+      "provider": "OpenAI",
+      "model": "gpt-5.2",
+      "type": "text",
+      "trigger": "Start Screening",
+      "has_tools": false,
+      "file_output": false
+    },
+    {
+      "name": "Interview Scheduler Agent",
+      "agent_id": "69a0cddb9a5809ed24e84934",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "type": "text",
+      "trigger": "Schedule Interview",
+      "has_tools": true,
+      "tool_configs": ["googlecalendar (composio)", "gmail (composio)"],
+      "file_output": false
+    },
+    {
+      "name": "Interview Analysis Agent",
+      "agent_id": "69a0cdda8b338c70acb55a48",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "type": "text",
+      "trigger": "Analyze Interview",
+      "has_tools": false,
+      "file_output": false
+    },
+    {
+      "name": "Compensation Negotiation Agent",
+      "agent_id": "69a0cdb63f9dfbc50f777814",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "type": "text",
+      "trigger": "Get Recommendation",
+      "has_tools": false,
+      "file_output": false
+    },
+    {
+      "name": "Offer Letter Generator Agent",
+      "agent_id": "69a0cdb79a5809ed24e84932",
+      "provider": "OpenAI",
+      "model": "gpt-5.2",
+      "type": "file",
+      "trigger": "Generate Offer",
+      "has_tools": false,
+      "file_output": true
+    }
+  ]
+}

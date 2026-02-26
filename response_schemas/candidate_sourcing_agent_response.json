@@ -1,0 +1,52 @@
+{
+  "agent_name": "Candidate Sourcing Agent",
+  "agent_id": "69a0cdb56167682be760d7b9",
+  "description": "Searches public job platforms (LinkedIn, Indeed, Glassdoor) to identify and shortlist candidates matching a given job description. Returns structured candidate profiles with key qualifications.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "candidates": [
+        {
+          "name": "string",
+          "current_role": "string",
+          "company": "string",
+          "location": "string",
+          "key_skills": [
+            "string"
+          ],
+          "experience_years": "number",
+          "platform_source": "string",
+          "profile_url": "string",
+          "relevance_score": "number",
+          "summary": "string"
+        }
+      ],
+      "total_found": "number",
+      "search_query_used": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "candidates": [
+        {
+          "name": "sample string",
+          "current_role": "sample string",
+          "company": "sample string",
+          "location": "sample string",
+          "key_skills": [
+            "sample string"
+          ],
+          "experience_years": 0,
+          "platform_source": "sample string",
+          "profile_url": "sample string",
+          "relevance_score": 0,
+          "summary": "sample string"
+        }
+      ],
+      "total_found": 0,
+      "search_query_used": "sample string"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "agent_name": "Offer Letter Generator Agent",
+  "agent_id": "69a0cdb79a5809ed24e84932",
+  "description": "Generates professional, customizable offer letters based on confirmed compensation, role details, start date, and company policies. Outputs as downloadable PDF.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "offer_letter_content": "string",
+      "candidate_name": "string",
+      "role_title": "string",
+      "salary": "string",
+      "start_date": "string",
+      "status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "offer_letter_content": "sample string",
+      "candidate_name": "sample string",
+      "role_title": "sample string",
+      "salary": "sample string",
+      "start_date": "sample string",
+      "status": "sample string"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
